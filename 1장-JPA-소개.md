@@ -10,6 +10,7 @@ JPA 공부는 공부방식을 변화하여 이해와 설명에 초점을 맞췄�
 ----------------------------
 
  #### 기존 SQL 사용 방식의 문제점
+
 - 내부 복잡성 증가
 <pre><code>
 public Food 아침() {
@@ -23,29 +24,28 @@ public Food 점심() {
 		
 	ResultSet rs = stmt.executeQuery(lunchMealMenuQuery);
 }
+</pre></code>
+
+- 연관관계
 <pre><code>
+엑셀 표로 Table 변화 표현
 
-- 테이블 간 - 데이터 간 깊이 연관되어 있어 중심이 되는곳에 하나의 변경이 발생해도 여러 곳에 변경이 발생
-- 개발자는 Business Logic 뿐만 아니라 SQL Query까지 신경써야 했습니다.
+변화로 인한 코드 변화 
+</pre></code>
 
- ##### 반복으로 인한 효율성 저하
+이러한 문제점들로 인해 개발자는 Business Logic 뿐만 아니라 SQL Query까지 신경써야 했습니다.
 
-식사 메뉴 테이블 tbl_food_menu 가 있습니다. 이 테이블을 이용해 아침, 점심을 조회합니다.
-
-이 때 우리는 Query와 실행을 중복으로 작성하게 될 것입니다. 
-
-
- ##### 관계의 복잡성
-=> 예제
+ #### 객체중심개발 - 기존 SQL 사용 문제에 대한 해결책
+- 공통 코드 분리
+- 독립성을 보장한 연관관계
 
  ##### 객체지향의 특성
-- 상속(Inheritance)
-- 다형성(Polymorphism)
-- 캡슐화(Encapsulation)
-- 추상화(Abstraction)
+- 상속(Inheritance) : 확장
+- 다형성(Polymorphism) : 동일한 이름의 메소드를 환경에 맞게 사용
+- 캡슐화(Encapsulation) : 외부에서 접근을 제한
+- 추상화(Abstraction) : Application 관점에서 재구성하여 사용
 
-##### 객체지향과 관계테이블 간 변환
-
+ #### 관계 테이블과 객체 
 - 상속 => 부모객체 데이터를 자식객체에서 선언한 후 조회
 - 연관관계 => 연관객체를 내부에 선언한 후 조회
 - 객체 그래프 탐색 => 연관객체를 내부에 선언한 후 전체 조회 (즉시로딩, 지연로딩)
@@ -53,4 +53,14 @@ public Food 점심() {
                   => 지연로딩 - 데이터를 사용할 시점에 조회
 - 비교 => 동일성 비교(==)와 동등성 비교(equal) 구분 안함
 
-// 한번 써놓고 전체 구성을 바꾸자....
+ #### ORM (Object Relation Mapping)
+- 관계 데이터베이스와 객체를 맵핑해주는 프레임워크
+- 주로 사용되는 ORM은 Hibernate
+
+ #### JPA란
+- Hibernate 기반 Java 표준 ORM API 명세
+- Java Application 과 JDBC Api 사이에서 관계 데이터베이스를 객체로 맵핑해주는 역할
+
+ #### JPA 특징
+-
+-
