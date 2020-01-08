@@ -10,18 +10,29 @@ JPA 공부는 공부방식을 변화하여 이해와 설명에 초점을 맞췄�
 ----------------------------
 
  #### 기존 SQL 사용 방식의 문제점
-기존 SQL 사용 방식은 JDBC API를 연동하여 사용했습니다. 
-관계 테이블을 사용하다보니 동일한 Query를 반복해서 작성함으로써 내부 복잡성이 증가했고, 테이블 간 - 데이터 간 깊이 연관되어 있어 중심이 되는곳에 하나의 변경이 발생해도 여러 곳에 변경이 발생했습니다. 
-이런 문제로 인해 개발자는 Business Logic 뿐만 아니라 SQL Query까지 신경써야 했습니다.
+기존 SQL 사용 방식은 JDBC API를 연동하여 사용했습니다. 관계 테이블을 사용하다보니 동일한 Query를 반복해서 작성함으로써 
+내부 복잡성이 증가했고, 테이블 간 - 데이터 간 깊이 연관되어 있어 중심이 되는곳에 하나의 변경이 발생해도 여러 곳에 변경이 발생했습니다. 이런 문제로 인해 개발자는 Business Logic 뿐만 아니라 SQL Query까지 신경써야 했습니다.
 
- * ##### 반복으로 인한 효율성 저하
-- Query를 반복하여 작성함으로써 중복을 초래할 수 있고 코드의 복잡성을 야기합니다.
+ ##### 반복으로 인한 효율성 저하
+=> 예제 // selectFood() 학생조회
+<pre><code>
+public Food 아침() {
+		String morningMealMenuQuery = "SELECT mainDish, sideDish FROM tbl_food WHERE mealType = '1' ";
+		
+		ResultSet rs = stmt.executeQuery(morningMealMenuQuery);
+	}
+	
+	public Food 점심() {
+		String lunchMealMenuQuery = "SELECT mainDish, sideDish FROM tbl_food WHERE mealType = '2' ";
+		
+		ResultSet rs = stmt.executeQuery(lunchMealMenuQuery);
+	}
+</code></pre>
 
- * ##### 관계의 복잡성
-- 중심이 되는 데이터와 해당 데이터를 사용하는 코드가 많을수록 관계가 많아집니다.
-- 관계가 많아질 수록 중심데이터가 변경될 경우 여러 코드를 수정해야하는 불편함과 코드수정을 빼먹을 수 있는 실수를 유발합니다.
+ ##### 관계의 복잡성
+=> 예제
 
-##### 객체지향의 특성
+ ##### 객체지향의 특성
 - 상속(Inheritance)
 - 다형성(Polymorphism)
 - 캡슐화(Encapsulation)
