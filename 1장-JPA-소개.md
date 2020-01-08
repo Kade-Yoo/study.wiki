@@ -14,20 +14,23 @@ JPA 공부는 공부방식을 변화하여 이해와 설명에 초점을 맞췄�
 내부 복잡성이 증가했고, 테이블 간 - 데이터 간 깊이 연관되어 있어 중심이 되는곳에 하나의 변경이 발생해도 여러 곳에 변경이 발생했습니다. 이런 문제로 인해 개발자는 Business Logic 뿐만 아니라 SQL Query까지 신경써야 했습니다.
 
  ##### 반복으로 인한 효율성 저하
-=> 예제 // selectFood() 학생조회
+
+식사 메뉴 테이블 tbl_food_menu 가 있습니다. 이 테이블을 이용해 아침, 점심을 조회합니다.
 <pre><code>
-public Food 아침() {
-		String morningMealMenuQuery = "SELECT mainDish, sideDish FROM tbl_food WHERE mealType = '1' ";
+        public Food 아침() {
+		String morningMealMenuQuery = "SELECT mainDish, sideDish FROM tbl_food_menu WHERE mealType = '1' "; 
 		
 		ResultSet rs = stmt.executeQuery(morningMealMenuQuery);
 	}
 	
 	public Food 점심() {
-		String lunchMealMenuQuery = "SELECT mainDish, sideDish FROM tbl_food WHERE mealType = '2' ";
+		String lunchMealMenuQuery = "SELECT mainDish, sideDish FROM tbl_food WHERE mealType = '2' ";  
 		
 		ResultSet rs = stmt.executeQuery(lunchMealMenuQuery);
 	}
 </code></pre>
+이 때 우리는 Query와 실행을 중복으로 작성하게 될 것입니다. 
+
 
  ##### 관계의 복잡성
 => 예제
