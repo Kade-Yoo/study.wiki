@@ -8,10 +8,6 @@ Nohup은 Linux에서 사용하는 명령어이다.
 
 <pre><code>
   nohup command arguments
-</code></pre>
-
 OR
-
-<pre><code>
   nohup options
 </code></pre>
